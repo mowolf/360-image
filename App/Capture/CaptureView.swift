@@ -127,9 +127,14 @@ struct CaptureView: View {
 
             if let angle = session.arrowAngle {
                 let radius = min(size.width, size.height) / 2 - 70
-                Image(systemName: "arrowtriangle.right.fill")
+                ZStack {
+                    Image(systemName: "arrowtriangle.right.fill")
+                        .foregroundStyle(.orange)
+                    // Outline variant of the same symbol traces the edge as a white contour.
+                    Image(systemName: "arrowtriangle.right")
+                        .foregroundStyle(.white)
+                }
                     .font(.system(size: 64, weight: .bold))
-                    .foregroundStyle(.orange)
                     .shadow(color: .black.opacity(0.6), radius: 6)
                     .rotationEffect(.radians(angle))
                     .position(x: center.x + cos(angle) * radius, y: center.y + sin(angle) * radius)
