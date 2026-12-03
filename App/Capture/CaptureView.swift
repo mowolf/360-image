@@ -126,11 +126,11 @@ struct CaptureView: View {
             }
 
             if let angle = session.arrowAngle {
-                let radius = min(size.width, size.height) / 2 - 56
+                let radius = min(size.width, size.height) / 2 - 70
                 Image(systemName: "arrowtriangle.right.fill")
-                    .font(.system(size: 30, weight: .bold))
+                    .font(.system(size: 64, weight: .bold))
                     .foregroundStyle(.orange)
-                    .shadow(radius: 4)
+                    .shadow(color: .black.opacity(0.6), radius: 6)
                     .rotationEffect(.radians(angle))
                     .position(x: center.x + cos(angle) * radius, y: center.y + sin(angle) * radius)
             }
