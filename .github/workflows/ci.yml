@@ -50,6 +50,16 @@ jobs:
             > build/xcodebuild.log 2>&1 || true
           grep -E "error:|warning:|BUILD (SUCCEEDED|FAILED)" build/xcodebuild.log | sort -u | head -200 || true
           grep -q "BUILD SUCCEEDED" build/xcodebuild.log
+      - name: Check localizations
+        run: |
+          # Every language of the String Catalogs must end up in the app bundle.
+          app=build/DerivedData/Build/Products/Release-iphoneos/Pano360.app
+          expected=$(python3 -c "import json; d=json.load(open('App/Localizable.xcstrings')); print(len({l for s in d['strings'].values() for l in s['localizations']}))")
+          ls -d "$app"/*.lproj
+          ui=$(ls "$app"/*.lproj/Localizable.strings* 2>/dev/null | wc -l | tr -d ' ')
+          plist=$(ls "$app"/*.lproj/InfoPlist.strings 2>/dev/null | wc -l | tr -d ' ')
+          echo "translated languages: $expected, Localizable: $ui, InfoPlist: $plist"
+          [ "$ui" -ge "$expected" ] && [ "$plist" -ge "$expected" ]
       - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4

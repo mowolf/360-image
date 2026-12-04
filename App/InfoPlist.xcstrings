@@ -1,0 +1,961 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSCameraUsageDescription" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُستخدم الكاميرا لالتقاط الصور التي تُدمج في صورتك البانورامية 360°."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotoaparát pořizuje fotky, které se skládají do vaší 360° panoramy."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameraet bruges til at tage de fotos, der sættes sammen til dit 360°-panorama."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit der Kamera werden die Fotos aufgenommen, die zu deinem 360°-Panorama zusammengesetzt werden."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η κάμερα χρησιμοποιείται για τη λήψη των φωτογραφιών που συντίθενται στο πανόραμα 360°."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The camera is used to capture the photos that are stitched into your 360° panorama."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara se usa para tomar las fotos que se unen en tu panorama 360°."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameralla otetaan kuvat, jotka kootaan 360°-panoraamaksesi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’appareil photo sert à prendre les photos assemblées en votre panorama 360°."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המצלמה משמשת לצילום התמונות שמחוברות לפנורמת ה־360° שלך."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कैमरे से वे फ़ोटो ली जाती हैं जिन्हें जोड़कर आपका 360° पैनोरमा बनता है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A kamerával készülnek a fotók, amelyekből a 360°-os panorámád összeáll."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera digunakan untuk mengambil foto yang disatukan menjadi panorama 360° Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fotocamera serve a scattare le foto che vengono unite nel tuo panorama a 360°."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カメラは、360°パノラマに合成する写真の撮影に使用します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카메라는 360° 파노라마로 합성될 사진을 촬영하는 데 사용됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera digunakan untuk merakam foto yang dicantum menjadi panorama 360° anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameraet brukes til å ta bildene som settes sammen til 360°-panoramaet ditt."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De camera maakt de foto’s die worden samengevoegd tot je 360°-panorama."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aparat służy do robienia zdjęć, które są składane w Twoją panoramę 360°."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A câmera é usada para tirar as fotos que são montadas no seu panorama 360°."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A câmara é usada para tirar as fotos que são montadas no seu panorama 360°."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera este folosită pentru pozele care sunt asamblate în panorama ta 360°."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Камера нужна для съемки фото, из которых собирается ваша панорама 360°."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameran används för att ta bilderna som sätts ihop till ditt 360°-panorama."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กล้องใช้สำหรับถ่ายรูปภาพที่นำมาต่อเป็นพาโนรามา 360° ของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera, 360° panoramanda birleştirilen fotoğrafları çekmek için kullanılır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Камера потрібна для зйомки фото, з яких збирається ваша панорама 360°."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera được dùng để chụp các ảnh được ghép thành ảnh toàn cảnh 360° của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相机用于拍摄将拼接成 360° 全景的照片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相機用於拍攝將接合成 360° 全景的照片。"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُحفظ موقعك في الصور البانورامية لتظهر على الخريطة في الصور والتطبيقات الأخرى."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaše poloha se ukládá do panoram, aby se zobrazily na mapě ve Fotkách a dalších aplikacích."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din lokalitet gemmes i dine panoramaer, så de vises på kortet i Fotos og andre apps."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Standort wird in deinen Panoramen gespeichert, damit sie in Fotos und anderen Apps auf der Karte erscheinen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η τοποθεσία σας αποθηκεύεται στα πανοράματα ώστε να εμφανίζονται στον χάρτη στις Φωτογραφίες και σε άλλες εφαρμογές."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your location is saved in your panoramas so they show up on the map in Photos and other apps."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu ubicación se guarda en tus panoramas para que aparezcan en el mapa de Fotos y otras apps."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sijaintisi tallennetaan panoraamoihin, jotta ne näkyvät kartalla Kuvissa ja muissa apeissa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre position est enregistrée dans vos panoramas pour qu’ils apparaissent sur la carte dans Photos et d’autres apps."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המיקום שלך נשמר בפנורמות כדי שיופיעו במפה ב״תמונות״ וביישומים אחרים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपका स्थान पैनोरमा में सहेजा जाता है ताकि वे फ़ोटो और दूसरे ऐप्स में मैप पर दिखें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A helyzeted a panorámákba mentődik, így megjelennek a térképen a Fotókban és más appokban."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokasi Anda disimpan di panorama agar muncul di peta di Foto dan app lainnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua posizione viene salvata nei panorami così compaiono sulla mappa in Foto e in altre app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "位置情報はパノラマに保存され、写真やほかのアプリのマップに表示されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위치가 파노라마에 저장되어 사진 앱 및 기타 앱의 지도에 표시됩니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokasi anda disimpan dalam panorama supaya ia muncul pada peta dalam Foto dan app lain."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posisjonen din lagres i panoramaene slik at de vises på kartet i Bilder og andre apper."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je locatie wordt in je panorama’s bewaard zodat ze op de kaart verschijnen in Foto’s en andere apps."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoja lokalizacja jest zapisywana w panoramach, aby pojawiały się na mapie w Zdjęciach i innych aplikacjach."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua localização é salva nos panoramas para que eles apareçam no mapa do Fotos e de outros apps."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A sua localização é guardada nos panoramas para que apareçam no mapa em Fotos e noutras apps."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locația ta este salvată în panorame, ca să apară pe hartă în Poze și în alte aplicații."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваша геопозиция сохраняется в панорамах, чтобы они отображались на карте в Фото и других приложениях."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din plats sparas i dina panoramor så att de visas på kartan i Bilder och andra appar."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตำแหน่งของคุณจะถูกบันทึกในพาโนรามาเพื่อให้แสดงบนแผนที่ในรูปภาพและแอปอื่นๆ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konumun panoramalarına kaydedilir; böylece Fotoğraflar’da ve diğer uygulamalarda haritada görünürler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваше розташування зберігається в панорамах, щоб вони відображалися на карті у Фото та інших застосунках."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vị trí của bạn được lưu trong ảnh toàn cảnh để chúng hiển thị trên bản đồ trong Ảnh và các ứng dụng khác."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的位置会存储在全景中，以便在“照片”和其他 App 的地图上显示。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的位置會儲存在全景中，以便在「照片」和其他 App 的地圖上顯示。"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "NSMotionUsageDescription" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تتيح لك بيانات الحركة النظر حولك في الصورة البانورامية بتحريك الهاتف."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data o pohybu vám umožní rozhlížet se v panoramě pohybem telefonu."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Med bevægelsesdata kan du se dig omkring i dit panorama ved at bevæge telefonen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Bewegungsdaten kannst du dich in deinem Panorama umsehen, indem du das iPhone bewegst."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τα δεδομένα κίνησης σάς επιτρέπουν να κοιτάτε γύρω στο πανόραμα κινώντας το τηλέφωνο."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Motion data lets you look around your panorama by moving your phone."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los datos de movimiento te permiten mirar alrededor de tu panorama moviendo el teléfono."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liiketietojen avulla voit katsella panoraamaasi liikuttamalla puhelinta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les données de mouvement vous permettent de regarder autour de vous dans votre panorama en bougeant votre téléphone."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נתוני תנועה מאפשרים להסתכל סביב בפנורמה על ידי הזזת הטלפון."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मोशन डेटा से आप फ़ोन हिलाकर अपने पैनोरमा में चारों ओर देख सकते हैं।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A mozgásadatokkal a telefon mozgatásával nézhetsz körül a panorámádban."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data gerakan memungkinkan Anda melihat sekeliling panorama dengan menggerakkan ponsel."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I dati di movimento ti permettono di guardarti intorno nel panorama muovendo il telefono."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "モーションデータを使うと、iPhoneを動かしてパノラマを見回せます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "동작 데이터를 사용하면 휴대폰을 움직여 파노라마를 둘러볼 수 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data gerakan membolehkan anda melihat sekeliling panorama dengan menggerakkan telefon."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Med bevegelsesdata kan du se deg rundt i panoramaet ved å bevege telefonen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Met bewegingsgegevens kun je rondkijken in je panorama door je telefoon te bewegen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dane ruchu pozwalają rozglądać się po panoramie przez poruszanie telefonem."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dados de movimento permitem olhar ao redor do panorama movendo o celular."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dados de movimento permitem-lhe olhar em redor no panorama movendo o telemóvel."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datele de mișcare îți permit să privești în jur în panoramă mișcând telefonul."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Данные о движении позволяют осматривать панораму, двигая телефон."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Med rörelsedata kan du se dig omkring i ditt panorama genom att röra telefonen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อมูลการเคลื่อนไหวช่วยให้คุณมองไปรอบๆ พาโนรามาได้โดยการขยับโทรศัพท์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hareket verileri, telefonunu hareket ettirerek panoramanda etrafa bakmanı sağlar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дані про рух дають змогу роздивлятися панораму, рухаючи телефон."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dữ liệu chuyển động cho phép bạn nhìn quanh ảnh toàn cảnh bằng cách di chuyển điện thoại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "动作数据可让你通过移动手机环顾全景。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動作資料可讓你透過移動手機環顧全景。"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "NSPhotoLibraryAddUsageDescription" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يضيف Pano 360 صورك البانورامية 360° المكتملة إلى مكتبة الصور."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 přidává hotové 360° panoramy do vaší knihovny fotek."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 føjer dine færdige 360°-panoramaer til dit fotobibliotek."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 fügt deine fertigen 360°-Panoramen zu deiner Fotomediathek hinzu."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pano 360 προσθέτει τα ολοκληρωμένα πανοράματα 360° στη βιβλιοθήκη φωτογραφιών σας."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 adds your finished 360° panoramas to your photo library."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 añade tus panoramas 360° terminadas a tu fototeca."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 lisää valmiit 360°-panoraamasi kuvakirjastoosi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 ajoute vos panoramas 360° terminés à votre photothèque."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 מוסיף את פנורמות ה־360° המוכנות לספריית התמונות שלך."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 आपके तैयार 360° पैनोरमा आपकी फ़ोटो लाइब्रेरी में जोड़ता है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pano 360 hozzáadja a kész 360°-os panorámáidat a fotókönyvtáradhoz."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 menambahkan panorama 360° yang sudah selesai ke perpustakaan foto Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 aggiunge i panorami a 360° completati alla tua libreria foto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360は完成した360°パノラマを写真ライブラリに追加します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360은 완성된 360° 파노라마를 사진 보관함에 추가합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 menambah panorama 360° yang siap ke pustaka foto anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 legger de ferdige 360°-panoramaene dine til i bildebiblioteket."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 voegt je voltooide 360°-panorama’s toe aan je fotobibliotheek."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 dodaje gotowe panoramy 360° do Twojej biblioteki zdjęć."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pano 360 adiciona seus panoramas 360° prontos à sua fototeca."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pano 360 adiciona os seus panoramas 360° prontos à sua fototeca."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 adaugă panoramele 360° finalizate în biblioteca ta de poze."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 добавляет готовые панорамы 360° в вашу медиатеку."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 lägger till dina färdiga 360°-panoramor i ditt bildbibliotek."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 จะเพิ่มพาโนรามา 360° ที่เสร็จแล้วลงในคลังรูปภาพของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 bitmiş 360° panoramalarını fotoğraf arşivine ekler."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 додає готові панорами 360° до вашої медіатеки."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 thêm ảnh toàn cảnh 360° đã hoàn tất vào thư viện ảnh của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 会将完成的 360° 全景添加到你的照片图库。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 會將完成的 360° 全景加入你的照片圖庫。"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "NSPhotoLibraryUsageDescription" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يجمع Pano 360 صورك البانورامية في ألبوم «Pano 360». لا يسمح iOS للتطبيقات بإنشاء ألبوم وملئه إلا مع الوصول إلى مكتبة الصور. لا يقرأ Pano 360 صورك الأخرى ولا يغيّرها ولا يرفعها أبدًا."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 shromažďuje vaše panoramy v albu „Pano 360“. iOS umožňuje aplikacím vytvořit a plnit album jen s přístupem ke knihovně fotek. Pano 360 nikdy nečte, nemění ani neodesílá vaše ostatní fotky."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 samler dine panoramaer i albummet “Pano 360”. iOS lader kun apps oprette og fylde et album med adgang til fotobiblioteket. Pano 360 læser, ændrer eller uploader aldrig dine andre fotos."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 sammelt deine Panoramen im Album „Pano 360“. iOS erlaubt Apps nur mit Zugriff auf die Fotomediathek, ein Album anzulegen und zu füllen. Pano 360 liest, ändert oder lädt deine anderen Fotos nie."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Pano 360 συγκεντρώνει τα πανοράματά σας στο άλμπουμ «Pano 360». Το iOS επιτρέπει στις εφαρμογές να δημιουργούν και να γεμίζουν άλμπουμ μόνο με πρόσβαση στη βιβλιοθήκη φωτογραφιών. Το Pano 360 δεν διαβάζει, δεν αλλάζει και δεν ανεβάζει ποτέ τις άλλες φωτογραφίες σας."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 keeps your panoramas together in a “Pano 360” album. iOS only lets apps create and fill an album with photo library access. Pano 360 never reads, changes or uploads your other photos."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 reúne tus panoramas en un álbum «Pano 360». iOS solo permite a las apps crear y llenar un álbum con acceso a la fototeca. Pano 360 nunca lee, modifica ni sube tus otras fotos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 kokoaa panoraamasi albumiin ”Pano 360”. iOS sallii appien luoda ja täyttää albumeja vain, jos niillä on pääsy kuvakirjastoon. Pano 360 ei koskaan lue, muuta tai lähetä muita kuviasi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 regroupe vos panoramas dans un album « Pano 360 ». iOS ne permet de créer et remplir un album qu’avec l’accès à la photothèque. Pano 360 ne lit, ne modifie ni ne téléverse jamais vos autres photos."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 מרכז את הפנורמות שלך באלבום ״Pano 360״. iOS מאפשר ליישומים ליצור ולמלא אלבום רק עם גישה לספריית התמונות. Pano 360 לעולם לא קורא, משנה או מעלה את שאר התמונות שלך."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 आपके पैनोरमा “Pano 360” एल्बम में एक साथ रखता है। iOS ऐप्स को फ़ोटो लाइब्रेरी ऐक्सेस के साथ ही एल्बम बनाने और भरने देता है। Pano 360 आपकी दूसरी फ़ोटो कभी नहीं पढ़ता, बदलता या अपलोड करता।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Pano 360 egy „Pano 360” albumban gyűjti a panorámáidat. Az iOS csak fotókönyvtár-hozzáféréssel engedi, hogy az appok albumot hozzanak létre és töltsenek fel. A Pano 360 soha nem olvassa, módosítja vagy tölti fel a többi fotódat."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 mengumpulkan panorama Anda di album “Pano 360”. iOS hanya mengizinkan app membuat dan mengisi album dengan akses ke perpustakaan foto. Pano 360 tidak pernah membaca, mengubah, atau mengunggah foto Anda yang lain."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 raccoglie i tuoi panorami in un album «Pano 360». iOS consente alle app di creare e riempire un album solo con l’accesso alla libreria foto. Pano 360 non legge, modifica né carica mai le tue altre foto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360はパノラマを「Pano 360」アルバムにまとめます。iOSでは、写真ライブラリへのアクセスがないとアプリはアルバムを作成・追加できません。Pano 360がほかの写真を読み取ったり、変更したり、アップロードしたりすることはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360은 파노라마를 ‘Pano 360’ 앨범에 모아 둡니다. iOS에서는 사진 보관함 접근 권한이 있어야 앱이 앨범을 만들고 채울 수 있습니다. Pano 360은 다른 사진을 읽거나 변경하거나 업로드하지 않습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 mengumpulkan panorama anda dalam album “Pano 360”. iOS hanya membenarkan app mencipta dan mengisi album dengan akses ke pustaka foto. Pano 360 tidak sekali-kali membaca, menukar atau memuat naik foto anda yang lain."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 samler panoramaene dine i albumet «Pano 360». iOS lar bare apper opprette og fylle et album med tilgang til bildebiblioteket. Pano 360 leser, endrer eller laster aldri opp de andre bildene dine."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 verzamelt je panorama’s in een album ‘Pano 360’. iOS laat apps alleen met toegang tot de fotobibliotheek een album aanmaken en vullen. Pano 360 leest, wijzigt of uploadt nooit je andere foto’s."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 zbiera Twoje panoramy w albumie „Pano 360”. iOS pozwala aplikacjom tworzyć i wypełniać albumy tylko z dostępem do biblioteki zdjęć. Pano 360 nigdy nie odczytuje, nie zmienia ani nie wysyła innych zdjęć."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pano 360 reúne seus panoramas em um álbum “Pano 360”. O iOS só permite que apps criem e preencham um álbum com acesso à fototeca. O Pano 360 nunca lê, altera nem envia suas outras fotos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Pano 360 reúne os seus panoramas num álbum “Pano 360”. O iOS só permite que as apps criem e preencham um álbum com acesso à fototeca. O Pano 360 nunca lê, altera nem envia as suas outras fotos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 îți adună panoramele în albumul „Pano 360”. iOS permite aplicațiilor să creeze și să umple un album doar cu acces la biblioteca de poze. Pano 360 nu citește, nu modifică și nu încarcă niciodată celelalte poze ale tale."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 собирает ваши панорамы в альбоме «Pano 360». iOS позволяет приложениям создавать и пополнять альбом только с доступом к медиатеке. Pano 360 никогда не читает, не изменяет и не загружает другие ваши фото."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 samlar dina panoramor i albumet ”Pano 360”. iOS låter bara appar skapa och fylla ett album med åtkomst till bildbiblioteket. Pano 360 läser, ändrar eller laddar aldrig upp dina andra bilder."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 รวบรวมพาโนรามาของคุณไว้ในอัลบั้ม “Pano 360” iOS อนุญาตให้แอปสร้างและเพิ่มรูปลงอัลบั้มได้เฉพาะเมื่อเข้าถึงคลังรูปภาพเท่านั้น Pano 360 จะไม่อ่าน เปลี่ยนแปลง หรืออัปโหลดรูปภาพอื่นของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 panoramalarını “Pano 360” albümünde toplar. iOS, uygulamaların albüm oluşturup doldurmasına yalnızca fotoğraf arşivi erişimiyle izin verir. Pano 360 diğer fotoğraflarını asla okumaz, değiştirmez veya yüklemez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 збирає ваші панорами в альбомі «Pano 360». iOS дозволяє застосункам створювати й поповнювати альбом лише з доступом до медіатеки. Pano 360 ніколи не читає, не змінює й не вивантажує інші ваші фото."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 gom ảnh toàn cảnh của bạn vào album “Pano 360”. iOS chỉ cho phép ứng dụng tạo và thêm ảnh vào album khi có quyền truy cập thư viện ảnh. Pano 360 không bao giờ đọc, thay đổi hoặc tải lên ảnh khác của bạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 会将你的全景集中在“Pano 360”相簿中。iOS 仅允许拥有照片图库访问权限的 App 创建和填充相簿。Pano 360 绝不会读取、更改或上传你的其他照片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pano 360 會將你的全景集中在「Pano 360」相簿中。iOS 僅允許可取用照片圖庫的 App 建立和填入相簿。Pano 360 絕不會讀取、更改或上傳你的其他照片。"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    }
+  },
+  "version" : "1.0"
+}

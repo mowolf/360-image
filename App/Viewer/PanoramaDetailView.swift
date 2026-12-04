@@ -35,7 +35,7 @@ struct PanoramaDetailView: View {
                         .frame(width: 44, height: 44)
                         .background(.ultraThinMaterial, in: Circle())
                 }
-                .accessibilityLabel(useMotion ? "Use touch to look around" : "Use motion to look around")
+                .accessibilityLabel(useMotion ? Text("Use touch to look around") : Text("Use motion to look around"))
                 if let folder = library.captureFolder(for: item) {
                     Menu {
                         Button("Re-stitch with this version", systemImage: "arrow.triangle.2.circlepath") {
@@ -58,8 +58,11 @@ struct PanoramaDetailView: View {
                         Label("Share…", systemImage: "square.and.arrow.up")
                     }
                     Button(action: saveToPhotos) {
-                        Label(saveState == .saved ? "Saved to Photos" : "Save to Photos",
-                              systemImage: saveState == .saved ? "checkmark" : "photo.badge.plus")
+                        if saveState == .saved {
+                            Label("Saved to Photos", systemImage: "checkmark")
+                        } else {
+                            Label("Save to Photos", systemImage: "photo.badge.plus")
+                        }
                     }
                     .disabled(saveState == .saving || saveState == .saved)
                 } label: {

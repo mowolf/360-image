@@ -23,6 +23,7 @@ classic Street View / Photo Sphere capture flow:
 | --- | --- |
 | `App/` | SwiftUI app: ARKit capture (`Capture/`), stitching job (`Stitching/`), gallery (`Library/`), Metal 360° viewer (`Viewer/`) |
 | `Packages/PanoramaCore/` | Pure-Swift stitching engine, no Apple-only dependencies. Unit-tested on Linux and macOS |
+| `App/*.xcstrings` | String Catalogs: UI texts (`Localizable`) and permission prompts (`InfoPlist`) in 31 languages |
 | `project.yml` | XcodeGen project spec. The `.xcodeproj` is generated and not committed |
 | `.github/workflows/ci.yml` | Engine tests (Linux) and an unsigned iOS build on the `xcode-27` runner |
 | `.github/workflows/testflight.yml` | Archive, cloud-sign and upload to TestFlight |

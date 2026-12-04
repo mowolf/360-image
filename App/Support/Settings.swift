@@ -27,14 +27,18 @@ struct SettingsView: View {
                         Label("Pano 360 Unlimited is unlocked", systemImage: "checkmark.seal.fill")
                             .foregroundStyle(.green)
                     } else {
-                        LabeledContent("Free panoramas left", value: "\(store.freeRemaining) of \(Store.freeLimit)")
+                        LabeledContent("Free panoramas left") { Text("\(store.freeRemaining) of \(Store.freeLimit)") }
                         Button { showUnlock = true } label: {
                             HStack(spacing: 12) {
                                 Image(systemName: "infinity")
                                     .font(.headline)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("Unlock unlimited panoramas").font(.headline)
-                                    Text(store.displayPrice.map { "One-time purchase · \($0)" } ?? "One-time purchase").font(.caption).opacity(0.85)
+                                    Group {
+                                        if let price = store.displayPrice { Text("One-time purchase · \(price)") }
+                                        else { Text("One-time purchase") }
+                                    }
+                                    .font(.caption).opacity(0.85)
                                 }
                                 Spacer()
                                 Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).opacity(0.7)

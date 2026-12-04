@@ -253,7 +253,7 @@ final class StitchJob: Identifiable {
     private func reportBackgroundProgress() {
         guard let continued else { return }
         continued.progress.completedUnitCount = Int64(overallProgress * 100)
-        continued.updateTitle("Stitching panorama", subtitle: stage.title)
+        continued.updateTitle(String(localized: "Stitching panorama"), subtitle: stage.title)
     }
 
     /// The continued-processing task is ending: stop promptly (checked per photo pair /
@@ -276,7 +276,7 @@ final class StitchJob: Identifiable {
 enum StitchJobError: LocalizedError {
     case tooManyAttempts
     var errorDescription: String? {
-        "This panorama could not be finished after several attempts. Please try capturing it again."
+        String(localized: "This panorama could not be finished after several attempts. Please try capturing it again.")
     }
 }
 
@@ -307,7 +307,20 @@ extension StitchJob {
 }
 
 extension StitchStage {
-    var title: String { rawValue }
+    /// Localized stage name (the engine's raw values are English).
+    var title: String {
+        switch self {
+        case .preparing: return String(localized: "Preparing photos")
+        case .aligning: return String(localized: "Aligning photos")
+        case .optimizing: return String(localized: "Optimizing camera poses")
+        case .exposure: return String(localized: "Balancing exposure")
+        case .seams: return String(localized: "Finding seams")
+        case .depth: return String(localized: "Estimating depth")
+        case .refining: return String(localized: "Refining alignment")
+        case .blending: return String(localized: "Blending")
+        case .finishing: return String(localized: "Finishing")
+        }
+    }
 }
 
 /// Submits iOS continued-processing tasks for stitching.
@@ -331,8 +344,8 @@ enum BackgroundStitching {
             job.attach(task)
         }
         guard registered else { return }
-        let request = BGContinuedProcessingTaskRequest(identifier: identifier, title: "Stitching panorama",
-                                                       subtitle: "Starting…")
+        let request = BGContinuedProcessingTaskRequest(identifier: identifier, title: String(localized: "Stitching panorama"),
+                                                       subtitle: String(localized: "Starting…"))
         request.strategy = .fail
         do {
             try BGTaskScheduler.shared.submit(request)

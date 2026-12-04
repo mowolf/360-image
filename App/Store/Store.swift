@@ -59,7 +59,7 @@ final class Store {
         message = nil
         if product == nil { await loadProduct() }
         guard let product else {
-            message = "The App Store is not available right now. Please try again later."
+            message = String(localized: "The App Store is not available right now. Please try again later.")
             return
         }
         isPurchasing = true
@@ -69,7 +69,7 @@ final class Store {
             case .success(let verification):
                 await handle(verification)
             case .pending:
-                message = "Your purchase is waiting for approval."
+                message = String(localized: "Your purchase is waiting for approval.")
             case .userCancelled:
                 break
             @unknown default:
@@ -85,7 +85,7 @@ final class Store {
         do {
             try await AppStore.sync()
             await refreshEntitlements()
-            message = isUnlimited ? "Your purchase has been restored." : "No previous purchase was found for this Apple Account."
+            message = isUnlimited ? String(localized: "Your purchase has been restored.") : String(localized: "No previous purchase was found for this Apple Account.")
         } catch {
             message = error.localizedDescription
         }

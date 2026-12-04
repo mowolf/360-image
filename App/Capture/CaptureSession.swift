@@ -44,7 +44,7 @@ final class CaptureSession: NSObject, ARSessionDelegate {
     var otherPoints: [CGPoint] = []
     var holdProgress: Double = 0
     var isAligned = false
-    var hint = "Hold your phone upright"
+    var hint = String(localized: "Hold your phone upright")
     var isCapturingPhoto = false
     var trackingMessage: String?
     /// True when the phone has moved away from where the first photos were taken.
@@ -104,7 +104,7 @@ final class CaptureSession: NSObject, ARSessionDelegate {
     @MainActor
     func start() {
         guard ARWorldTrackingConfiguration.isSupported else {
-            phase = .failed("This device does not support ARKit world tracking.")
+            phase = .failed(String(localized: "This device does not support ARKit world tracking."))
             return
         }
         let config = ARWorldTrackingConfiguration()
@@ -208,13 +208,13 @@ final class CaptureSession: NSObject, ARSessionDelegate {
     func session(_ session: ARSession, cameraDidChangeTrackingState camera: ARCamera) {
         switch camera.trackingState {
         case .normal: trackingMessage = nil
-        case .notAvailable: trackingMessage = "Tracking unavailable"
+        case .notAvailable: trackingMessage = String(localized: "Tracking unavailable")
         case .limited(let reason):
             switch reason {
-            case .initializing: trackingMessage = "Starting… move the phone slightly"
-            case .excessiveMotion: trackingMessage = "Slow down"
-            case .insufficientFeatures: trackingMessage = "Point at something with more detail"
-            default: trackingMessage = "Hold on…"
+            case .initializing: trackingMessage = String(localized: "Starting… move the phone slightly")
+            case .excessiveMotion: trackingMessage = String(localized: "Slow down")
+            case .insufficientFeatures: trackingMessage = String(localized: "Point at something with more detail")
+            default: trackingMessage = String(localized: "Hold on…")
             }
         @unknown default: trackingMessage = nil
         }
@@ -316,19 +316,19 @@ final class CaptureSession: NSObject, ARSessionDelegate {
         isAligned = angleError < alignTolerance && rollOK
 
         if isCapturingPhoto {
-            hint = "Hold still…"
+            hint = String(localized: "Hold still…")
         } else if let d = driftOffset, angleError > alignTolerance {
             hint = Self.driftHint(d)
         } else if trackingMessage != nil {
             hint = trackingMessage!
         } else if angleError < alignTolerance * 2.5 && !rollOK {
-            hint = roll > 0 ? "Rotate the phone clockwise" : "Rotate the phone counter-clockwise"
+            hint = roll > 0 ? String(localized: "Rotate the phone clockwise") : String(localized: "Rotate the phone counter-clockwise")
         } else if isAligned && !steady {
-            hint = "Hold still"
+            hint = String(localized: "Hold still")
         } else if isAligned {
-            hint = "Hold still…"
+            hint = String(localized: "Hold still…")
         } else {
-            hint = shots.isEmpty ? "Point the circle at the dot" : "Move to the next dot"
+            hint = shots.isEmpty ? String(localized: "Point the circle at the dot") : String(localized: "Move to the next dot")
         }
 
         if isAligned && steady && !isCapturingPhoto && !guidancePaused, case .normal = frame.camera.trackingState {
@@ -348,11 +348,18 @@ final class CaptureSession: NSObject, ARSessionDelegate {
     static func driftHint(_ d: SIMD3<Double>) -> String {
         var parts: [String] = []
         func cm(_ v: Double) -> Int { Int((abs(v) * 100).rounded()) }
-        if abs(d.x) >= 0.04 { parts.append("\(cm(d.x)) cm \(d.x > 0 ? "left" : "right")") }
-        if abs(d.y) >= 0.04 { parts.append("\(cm(d.y)) cm \(d.y > 0 ? "down" : "up")") }
-        if abs(d.z) >= 0.04 { parts.append("\(cm(d.z)) cm \(d.z > 0 ? "closer to you" : "further away")") }
-        if parts.isEmpty { return "Keep the phone in one spot and turn around it" }
-        return "Move the phone " + parts.joined(separator: ", ") + " – then turn around it"
+        if abs(d.x) >= 0.04 {
+            parts.append(d.x > 0 ? String(localized: "\(cm(d.x)) cm left") : String(localized: "\(cm(d.x)) cm right"))
+        }
+        if abs(d.y) >= 0.04 {
+            parts.append(d.y > 0 ? String(localized: "\(cm(d.y)) cm down") : String(localized: "\(cm(d.y)) cm up"))
+        }
+        if abs(d.z) >= 0.04 {
+            parts.append(d.z > 0 ? String(localized: "\(cm(d.z)) cm closer to you") : String(localized: "\(cm(d.z)) cm further away"))
+        }
+        if parts.isEmpty { return String(localized: "Keep the phone in one spot and turn around it") }
+        let steps = ListFormatter.localizedString(byJoining: parts)
+        return String(localized: "Move the phone \(steps) – then turn around it")
     }
 
     // MARK: Capture

@@ -13,9 +13,13 @@ struct PaywallCard: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Unlock unlimited panoramas")
                     .font(.title2.bold())
-                Text(store.freeRemaining > 0
-                     ? "You have \(store.freeRemaining) of \(Store.freeLimit) free panoramas left. Unlock Pano 360 to capture as many as you like."
-                     : "You've created your \(Store.freeLimit) free panoramas. Unlock Pano 360 to capture as many as you like.")
+                Group {
+                    if store.freeRemaining > 0 {
+                        Text("Free panoramas left: \(store.freeRemaining) of \(Store.freeLimit). Unlock Pano 360 to capture as many as you like.")
+                    } else {
+                        Text("You've used all your free panoramas. Unlock Pano 360 to capture as many as you like.")
+                    }
+                }
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -27,7 +31,8 @@ struct PaywallCard: View {
             } label: {
                 Group {
                     if store.isPurchasing { ProgressView().tint(.black) }
-                    else { Text(store.displayPrice.map { "Unlock for \($0)" } ?? "Unlock") }
+                    else if let price = store.displayPrice { Text("Unlock for \(price)") }
+                    else { Text("Unlock") }
                 }
                 .font(.headline)
                 .frame(maxWidth: .infinity)
@@ -65,7 +70,7 @@ struct PaywallCard: View {
         .environment(\.colorScheme, .dark)
     }
 
-    private func feature(_ icon: String, _ text: String) -> some View {
+    private func feature(_ icon: String, _ text: LocalizedStringKey) -> some View {
         HStack(spacing: 12) {
             Image(systemName: icon).font(.headline).frame(width: 26).foregroundStyle(.orange)
             Text(text).font(.subheadline)

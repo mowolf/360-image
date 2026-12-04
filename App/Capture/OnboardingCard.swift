@@ -37,7 +37,7 @@ struct OnboardingCard: View {
         .environment(\.colorScheme, .dark)
     }
 
-    private func step(_ icon: String, _ title: String, _ text: String) -> some View {
+    private func step(_ icon: String, _ title: LocalizedStringKey, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 14) {
             Image(systemName: icon)
                 .font(.title3)

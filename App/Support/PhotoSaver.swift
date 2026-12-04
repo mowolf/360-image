@@ -8,7 +8,7 @@ enum PhotoSaver {
 
     enum SaveError: LocalizedError {
         case denied
-        var errorDescription: String? { "Access to Photos was denied. You can allow it in Settings." }
+        var errorDescription: String? { String(localized: "Access to Photos was denied. You can allow it in Settings.") }
     }
 
     static func save(_ item: PanoramaItem) async throws {

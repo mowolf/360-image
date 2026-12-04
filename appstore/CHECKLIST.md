@@ -57,5 +57,7 @@ TestFlight (sandbox). What is left happens in App Store Connect, roughly in this
 ## Optional
 - Accessibility Nutrition Labels (App Store Connect → Accessibility): optional for now.
 - "What's New" is not shown for 1.0; `release_notes.txt` is for later versions.
-- The app UI is English only; the German listing is fine, but the store will list
-  "English" as the language until the app gets a German string catalog.
+- The app is localized into 31 languages (`App/Localizable.xcstrings`, permission prompts in
+  `App/InfoPlist.xcstrings`); the store lists them automatically. The store listing texts
+  exist only in English and German – other languages show the English listing unless you
+  add localized listings in App Store Connect.

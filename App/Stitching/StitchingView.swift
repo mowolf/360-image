@@ -48,14 +48,14 @@ struct StitchingView: View {
             }
             .frame(width: 150, height: 150)
             VStack(spacing: 6) {
-                Text(job.origin == .resume ? "Finishing your panorama" : "Creating your panorama").font(.title3.bold())
+                (job.origin == .resume ? Text("Finishing your panorama") : Text("Creating your panorama")).font(.title3.bold())
                 Text(job.stage.title).foregroundStyle(.secondary)
                     .contentTransition(.opacity)
                     .animation(.default, value: job.stage)
-                Text("\(job.shots.count) photos").font(.footnote).foregroundStyle(.tertiary)
-                Text(job.wasPaused
-                     ? "Your panorama was paused while Pano 360 was in the background – it continues now. Keep the app open to finish it."
-                     : "Keep Pano 360 open until your panorama is ready.")
+                Text("Photos: \(job.shots.count)").font(.footnote).foregroundStyle(.tertiary)
+                (job.wasPaused
+                     ? Text("Your panorama was paused while Pano 360 was in the background – it continues now. Keep the app open to finish it.")
+                     : Text("Keep Pano 360 open until your panorama is ready."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

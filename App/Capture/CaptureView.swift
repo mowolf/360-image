@@ -103,7 +103,7 @@ struct CaptureView: View {
             if phase == .complete { finish() }
         }
         .confirmationDialog("Start over?", isPresented: $confirmRestart, titleVisibility: .visible) {
-            Button("Discard \(session.shots.count) photos", role: .destructive) { session.restart() }
+            Button("Discard all photos", role: .destructive) { session.restart() }
         }
     }
 
@@ -202,7 +202,7 @@ struct CaptureView: View {
                             .rotationEffect(.degrees(-90))
                     }
                     .frame(width: 18, height: 18)
-                    Text(session.totalTargets > 0 ? "\(done)/\(session.totalTargets)" : "0")
+                    Text(verbatim: session.totalTargets > 0 ? "\(done)/\(session.totalTargets)" : "0")
                         .font(.headline.monospacedDigit())
                         .contentTransition(.numericText())
                     if done >= 2 {
@@ -214,7 +214,7 @@ struct CaptureView: View {
                 .animation(.default, value: done)
             }
             .disabled(session.shots.count < 2)
-            .accessibilityLabel("Finish panorama, \(session.shots.count) of \(session.totalTargets) photos")
+            .accessibilityLabel(Text("Finish panorama. Photos taken: \(session.shots.count) of \(session.totalTargets)"))
 
             Spacer()
 
