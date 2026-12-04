@@ -10,9 +10,12 @@ import StoreKit
 final class Store {
     static let unlimitedID = "com.moritzwolf.pano360.unlimited"
     static let freeLimit = 3
+    private static let unlockedCacheKey = "unlimitedUnlocked"
 
     private(set) var product: Product?
-    private(set) var isUnlimited = false
+    /// Starts from the last known state so a paid user never sees the paywall flash at launch;
+    /// `refreshEntitlements()` confirms it with StoreKit right after.
+    private(set) var isUnlimited = UserDefaults.standard.bool(forKey: Store.unlockedCacheKey)
     private(set) var freeUsed = FreeQuota.used
     private(set) var isPurchasing = false
     var message: String?
@@ -34,8 +37,8 @@ final class Store {
     var canCreatePanorama: Bool { isUnlimited || freeUsed < Self.freeLimit }
     var freeRemaining: Int { max(0, Self.freeLimit - freeUsed) }
 
-    /// Price as shown by the App Store for the user's storefront (e.g. "4,99 €").
-    var displayPrice: String { product?.displayPrice ?? "4,99 €" }
+    /// Price as shown by the App Store for the user's storefront (e.g. "4,99 €"); nil until loaded.
+    var displayPrice: String? { product?.displayPrice }
 
     func loadProduct() async {
         product = try? await Product.products(for: [Self.unlimitedID]).first
@@ -49,9 +52,11 @@ final class Store {
             }
         }
         isUnlimited = unlocked
+        UserDefaults.standard.set(unlocked, forKey: Self.unlockedCacheKey)
     }
 
     func purchase() async {
+        message = nil
         if product == nil { await loadProduct() }
         guard let product else {
             message = "The App Store is not available right now. Please try again later."
@@ -76,6 +81,7 @@ final class Store {
     }
 
     func restore() async {
+        message = nil
         do {
             try await AppStore.sync()
             await refreshEntitlements()

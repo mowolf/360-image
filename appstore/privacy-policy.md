@@ -1,6 +1,6 @@
 # Pano 360 – Privacy Policy
 
-_Last updated: November 2026_
+_Last updated: December 2026_
 
 Pano 360 is designed to work entirely on your iPhone. **We do not collect, store, or
 share any personal data**, and the app contains no analytics, advertising or tracking.
@@ -22,7 +22,15 @@ share any personal data**, and the app contains no analytics, advertising or tra
   you choose to send them. They may contain the embedded location if location access is
   enabled. You can turn off location access for Pano 360 in iOS Settings at any time.
 - Deleting a panorama in the app also deletes its stored capture data. Deleting the app
-  removes all of its data.
+  removes all of its data, except a single number: how many of the free panoramas you have
+  used. It is kept in the iOS Keychain on your device so the free panoramas are not reset by
+  reinstalling. It contains nothing else and never leaves your device.
+
+## Purchases
+
+The "Pano 360 Unlimited" in-app purchase is handled entirely by Apple through the App Store.
+We receive no payment details or personal information about you. Restoring a purchase only
+asks the App Store whether your Apple Account owns it.
 
 ## Contact
 

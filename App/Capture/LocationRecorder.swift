@@ -23,6 +23,9 @@ final class LocationRecorder: NSObject, CLLocationManagerDelegate, @unchecked Se
     private var lastLocation: CLLocation?
     private var lastHeading: Double?
     private let lock = NSLock()
+    /// Between start() and stop(); the authorization callback also fires on its own (e.g. at creation).
+    private var wanted = false
+    private var running = false
 
     override init() {
         super.init()
@@ -31,6 +34,7 @@ final class LocationRecorder: NSObject, CLLocationManagerDelegate, @unchecked Se
     }
 
     func start() {
+        wanted = true
         switch manager.authorizationStatus {
         case .notDetermined: manager.requestWhenInUseAuthorization()
         case .authorizedWhenInUse, .authorizedAlways: begin()
@@ -39,6 +43,8 @@ final class LocationRecorder: NSObject, CLLocationManagerDelegate, @unchecked Se
     }
 
     func stop() {
+        wanted = false
+        running = false
         manager.stopUpdatingLocation()
         motion.stopDeviceMotionUpdates()
     }
@@ -53,6 +59,8 @@ final class LocationRecorder: NSObject, CLLocationManagerDelegate, @unchecked Se
     }
 
     private func begin() {
+        guard wanted, !running else { return }
+        running = true
         manager.startUpdatingLocation()
         let frames = CMMotionManager.availableAttitudeReferenceFrames()
         guard motion.isDeviceMotionAvailable, frames.contains(.xTrueNorthZVertical) else { return }

@@ -11,7 +11,7 @@ classic Street View / Photo Sphere capture flow:
    dot appears. The next dot always overlaps what you have already captured. Off-screen
    dots get an arrow at the screen edge.
 4. After the horizon ring, the upper ring, the zenith, the lower ring and the nadir are done,
-   or when you tap **Done**, the photos are stitched on-device. The result opens in an
+   or when you tap the counter button (e.g. **3/26 ✓**), the photos are stitched on-device. The result opens in an
    interactive 360° viewer (drag or gyroscope, pinch to zoom). It is saved as an
    equirectangular JPEG with Google Photo Sphere (GPano) XMP metadata, so Google Photos,
    Facebook and similar apps show it as an interactive 360 photo. From the viewer you can

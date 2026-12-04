@@ -34,7 +34,7 @@ struct SettingsView: View {
                                     .font(.headline)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("Unlock unlimited panoramas").font(.headline)
-                                    Text("One-time purchase · \(store.displayPrice)").font(.caption).opacity(0.85)
+                                    Text(store.displayPrice.map { "One-time purchase · \($0)" } ?? "One-time purchase").font(.caption).opacity(0.85)
                                 }
                                 Spacer()
                                 Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).opacity(0.7)

@@ -16,7 +16,7 @@ struct OnboardingCard: View {
             step("scope", "Aim the circle at the dot",
                  "Hold still for a moment – the photo is taken automatically.")
             step("circle.dotted", "Follow the dots",
-                 "Each new dot overlaps what you already have. Tap Done whenever you like.")
+                 "Each new dot overlaps what you already have. Tap the counter at the bottom to finish whenever you like.")
             step("arrow.triangle.2.circlepath", "Turn around the phone",
                  "Keep the phone in one spot and rotate it, not yourself. The app shows you if you drift.")
             step("globe", "Share in 360°",

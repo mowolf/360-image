@@ -4,6 +4,8 @@ import SwiftUI
 struct PaywallCard: View {
     /// true: shown as the content of a sheet (no own card background).
     var inSheet = false
+    /// On the camera screen the card covers the controls, so it offers the gallery itself.
+    var onOpenGallery: (() -> Void)?
     @Environment(Store.self) private var store
 
     var body: some View {
@@ -25,7 +27,7 @@ struct PaywallCard: View {
             } label: {
                 Group {
                     if store.isPurchasing { ProgressView().tint(.black) }
-                    else { Text("Unlock for \(store.displayPrice)") }
+                    else { Text(store.displayPrice.map { "Unlock for \($0)" } ?? "Unlock") }
                 }
                 .font(.headline)
                 .frame(maxWidth: .infinity)
@@ -42,10 +44,18 @@ struct PaywallCard: View {
             if let message = store.message {
                 Text(message).font(.footnote).foregroundStyle(.secondary).frame(maxWidth: .infinity)
             }
-            Text("Your panoramas in the gallery stay available.")
-                .font(.footnote)
-                .foregroundStyle(.tertiary)
+            if let onOpenGallery {
+                Button(action: onOpenGallery) {
+                    Label("View your panoramas", systemImage: "square.grid.2x2")
+                }
+                .font(.subheadline)
                 .frame(maxWidth: .infinity)
+            } else {
+                Text("Your panoramas in the gallery stay available.")
+                    .font(.footnote)
+                    .foregroundStyle(.tertiary)
+                    .frame(maxWidth: .infinity)
+            }
         }
         .padding(24)
         .background {

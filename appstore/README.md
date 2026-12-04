@@ -17,12 +17,20 @@ App Store Connect → your app → *App Information* / *1.0 Prepare for Submissi
 | `review-notes.md` | Version → App Review Information → Notes |
 | `screenshots.md` | What to capture for the required screenshots |
 | `in-app-purchase.md` | Setting up the "Pano 360 Unlimited" in-app purchase |
+| `CHECKLIST.md` | **Start here:** everything still to do in App Store Connect, in order |
 
 Other settings:
 - **Category:** Primary *Photo & Video*, secondary *Travel* (optional)
-- **Age rating:** 4+ (answer "None" to every content question)
+- **Age rating:** 4+. Answer "None"/"No" to every question of the age rating questionnaire,
+  including the newer ones (user-generated content, messaging, unrestricted web access,
+  in-app controls, medical/wellness, advertising): the app has none of these.
 - **Price:** Free download with one in-app purchase (see `in-app-purchase.md`), no ads
 - **Export compliance:** already declared in the build (`ITSAppUsesNonExemptEncryption = NO`)
 - **Support URL / Marketing URL:** required / optional. A GitHub Pages page works.
 - **Copyright:** e.g. `2026 Moritz Wolf`
-- **Device:** iPhone only. ARKit is required, so iPads aren't offered the app.
+- **Device:** iPhone only (`TARGETED_DEVICE_FAMILY = 1`). Note: iPads with ARKit can still install
+  iPhone-only apps in compatibility mode, and App Review sometimes tests on iPad. The app works
+  there in a portrait iPhone-sized window.
+- **Mac (Apple silicon) / Vision Pro availability:** turn **off** in Pricing and Availability
+  ("Make this app available" on Mac and Apple Vision Pro). ARKit world tracking and the camera
+  flow do not exist there.

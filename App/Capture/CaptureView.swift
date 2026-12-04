@@ -65,7 +65,7 @@ struct CaptureView: View {
 
             if showPaywall {
                 Color.black.opacity(0.45).ignoresSafeArea()
-                PaywallCard()
+                PaywallCard(onOpenGallery: onOpenGallery)
                     .transition(.scale(scale: 0.95).combined(with: .opacity))
             }
 

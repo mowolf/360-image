@@ -69,6 +69,8 @@ final class CaptureSession: NSObject, ARSessionDelegate {
     /// Mean position of the photos taken so far (the panorama's centre).
     @ObservationIgnored private var anchorPosition: Vec3?
     @ObservationIgnored private var holdingScreen = false
+    /// Set by `stop()`: a burst still in flight must not add a shot after the hand-off.
+    @ObservationIgnored private var stopped = false
     @ObservationIgnored let locationRecorder = LocationRecorder()
     /// While true (e.g. the intro card is shown) nothing is captured automatically.
     var guidancePaused = false
@@ -116,6 +118,7 @@ final class CaptureSession: NSObject, ARSessionDelegate {
         if ARWorldTrackingConfiguration.supportsFrameSemantics(.smoothedSceneDepth) {
             config.frameSemantics.insert(.smoothedSceneDepth)
         }
+        stopped = false
         arView.session.run(config, options: [.resetTracking, .removeExistingAnchors])
         if !holdingScreen {
             holdingScreen = true
@@ -128,6 +131,7 @@ final class CaptureSession: NSObject, ARSessionDelegate {
 
     @MainActor
     func stop() {
+        stopped = true
         if let (_, cont) = videoFrameWaiter {
             videoFrameWaiter = nil
             cont.resume(returning: nil)
@@ -152,20 +156,18 @@ final class CaptureSession: NSObject, ARSessionDelegate {
     func undoLast() {
         guard let last = shots.popLast() else { return }
         updateAnchor()
-        if let d = last.depthURL { try? FileManager.default.removeItem(at: d) }
-        if let d = last.relativeDepthURL { try? FileManager.default.removeItem(at: d) }
+        deleteFiles(of: last)
         capturedTargets.remove(last.targetID)
         if let anchor = previewAnchors.removeValue(forKey: last.id) {
             arView.scene.removeAnchor(anchor)
         }
-        try? FileManager.default.removeItem(at: last.url)
         if phase == .complete { phase = .capturing }
         if shots.isEmpty { unlockExposure() }
     }
 
     @MainActor
     func restart() {
-        for s in shots { try? FileManager.default.removeItem(at: s.url) }
+        for s in shots { deleteFiles(of: s) }
         for a in previewAnchors.values { arView.scene.removeAnchor(a) }
         previewAnchors.removeAll()
         shots.removeAll()
@@ -176,6 +178,16 @@ final class CaptureSession: NSObject, ARSessionDelegate {
         phase = .starting
         unlockExposure()
         start()
+    }
+
+    /// Removes every file of a shot. Runs on the (serial) processing queue so it happens after
+    /// the shot's own merge has written them, and inside the group so a hand-off waits for it.
+    private func deleteFiles(of shot: CapturedShot) {
+        let files = [shot.url, shot.depthURL, shot.relativeDepthURL, shot.hdrURL,
+                     shot.url.deletingPathExtension().appendingPathExtension("merge.json")].compactMap { $0 }
+        processingQueue.async(group: processingGroup) {
+            for url in files { try? FileManager.default.removeItem(at: url) }
+        }
     }
 
     // MARK: ARSessionDelegate
@@ -425,7 +437,7 @@ final class CaptureSession: NSObject, ARSessionDelegate {
                                exposureValue: Double?) {
         isCapturingPhoto = false
         holdProgress = 0
-        guard phase == .capturing else { return }
+        guard phase == .capturing, !stopped else { return }
         let id = UUID()
         let url = sessionDirectory.appendingPathComponent("\(id.uuidString).jpg")
         let depthURL = first.depth != nil ? sessionDirectory.appendingPathComponent("\(id.uuidString).depth") : nil
