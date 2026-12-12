@@ -27,6 +27,17 @@ struct PanoramaDetailView: View {
                             .padding(.horizontal, 16).padding(.vertical, 10)
                             .background(.ultraThinMaterial, in: Capsule())
                     }
+                    .accessibilityIdentifier("newCapture")
+                } else {
+                    // Own back button: the system one would sit in a separate row above the controls.
+                    Button { dismiss() } label: {
+                        Image(systemName: "chevron.backward")
+                            .font(.headline)
+                            .frame(width: 44, height: 44)
+                            .background(.ultraThinMaterial, in: Circle())
+                    }
+                    .accessibilityLabel("Back")
+                    .accessibilityIdentifier("back")
                 }
                 Spacer()
                 Button { useMotion.toggle() } label: {
@@ -84,7 +95,7 @@ struct PanoramaDetailView: View {
             .padding(.top, 8)
         }
         .background(Color.black)
-        .toolbarBackground(.hidden, for: .navigationBar)
+        .toolbar(.hidden, for: .navigationBar)
         .fullScreenCover(item: $restitchJob) { job in
             StitchingView(job: job)
         }

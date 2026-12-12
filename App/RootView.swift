@@ -18,7 +18,11 @@ struct RootView: View {
     private func resumePendingCapture() {
         guard job == nil, let folder = CaptureStore.pendingFolders().first,
               let capture = CaptureStore.load(folder: folder) else { return }
-        let job = StitchJob(capture: capture, library: library, existingCaptureFolder: folder, origin: .resume)
+        var origin = StitchJob.Origin.resume
+        #if DEBUG || SCREENSHOTS
+        if ScreenshotMode.isActive { origin = .newCapture }
+        #endif
+        let job = StitchJob(capture: capture, library: library, existingCaptureFolder: folder, origin: origin)
         job.onNewPanorama = { store.recordPanoramaCreated() }
         self.job = job
     }

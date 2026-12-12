@@ -40,7 +40,7 @@ struct CaptureView: View {
 
     var body: some View {
         ZStack {
-            ARViewContainer(arView: session.arView)
+            cameraView
                 .ignoresSafeArea()
 
             GeometryReader { geo in
@@ -57,27 +57,36 @@ struct CaptureView: View {
             .padding(.horizontal, 20)
             .padding(.vertical, 12)
 
+            // One card at a time: the intro comes first (the camera is only requested after it),
+            // a missing permission or failed session blocks everything else.
             if !onboardingSeen {
                 Color.black.opacity(0.45).ignoresSafeArea()
                 OnboardingCard { withAnimation { onboardingSeen = true } }
                     .transition(.scale(scale: 0.95).combined(with: .opacity))
-            }
-
-            if showPaywall {
+            } else if cameraDenied {
+                permissionView
+            } else if case .failed(let message) = session.phase {
+                errorView(message)
+            } else if showPaywall {
                 Color.black.opacity(0.45).ignoresSafeArea()
                 PaywallCard(onOpenGallery: onOpenGallery)
                     .transition(.scale(scale: 0.95).combined(with: .opacity))
             }
-
-            if cameraDenied {
-                permissionView
-            } else if case .failed(let message) = session.phase {
-                errorView(message)
-            }
         }
         .background(Color.black)
+        .statusBarHidden()
         .task {
-            await requestCameraAndStart()
+            #if DEBUG || SCREENSHOTS
+            if ScreenshotMode.captureBackdrop != nil {
+                session.stageForScreenshot()
+                return
+            }
+            #endif
+            // The permission prompt follows the intro card, which explains what the camera is for.
+            if onboardingSeen { await requestCameraAndStart() }
+        }
+        .onChange(of: onboardingSeen) { _, seen in
+            if seen { Task { await requestCameraAndStart() } }
         }
         .onChange(of: suspended) { _, isSuspended in
             if isSuspended { session.stop() }
@@ -105,6 +114,19 @@ struct CaptureView: View {
         .confirmationDialog("Start over?", isPresented: $confirmRestart, titleVisibility: .visible) {
             Button("Discard all photos", role: .destructive) { session.restart() }
         }
+    }
+
+    @ViewBuilder
+    private var cameraView: some View {
+        #if DEBUG || SCREENSHOTS
+        if let backdrop = ScreenshotMode.captureBackdrop {
+            Image(uiImage: backdrop).resizable().scaledToFill()
+        } else {
+            ARViewContainer(arView: session.arView)
+        }
+        #else
+        ARViewContainer(arView: session.arView)
+        #endif
     }
 
     // MARK: Overlay
@@ -188,6 +210,7 @@ struct CaptureView: View {
                     .background(.ultraThinMaterial, in: Circle())
             }
             .accessibilityLabel("Gallery")
+            .accessibilityIdentifier("gallery")
 
             Spacer()
 
@@ -268,7 +291,7 @@ struct CaptureView: View {
             cameraDenied = true; return
         }
         // Don't start the camera underneath a running stitch (e.g. resuming at launch).
-        guard !suspended else { return }
+        guard !suspended, !cameraDenied, session.phase == .starting else { return }
         session.start()
     }
 

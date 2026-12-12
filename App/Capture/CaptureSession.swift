@@ -190,6 +190,29 @@ final class CaptureSession: NSObject, ARSessionDelegate {
         }
     }
 
+    #if DEBUG || SCREENSHOTS
+    /// App Store screenshots (Simulator, no ARKit): a capture in progress with the next dot
+    /// almost reached.
+    @MainActor
+    func stageForScreenshot() {
+        let plan = CapturePlan(horizontalFOV: 50.radians, verticalFOV: 64.radians)
+        let K = Intrinsics(fx: 1, fy: 1, cx: 0, cy: 0, width: 1, height: 1)
+        shots = plan.targets.prefix(11).map {
+            CapturedShot(id: UUID(), targetID: $0.id, url: sessionDirectory.appendingPathComponent("\($0.id).jpg"),
+                         intrinsics: K, rotation: .identity, position: .zero, depthURL: nil, relativeDepthURL: nil)
+        }
+        totalTargets = plan.targets.count
+        phase = .capturing
+        let b = UIScreen.main.bounds
+        targetPoint = CGPoint(x: b.midX + 9, y: b.midY - 6)
+        isAligned = true
+        holdProgress = 0.62
+        otherPoints = [CGPoint(x: b.minX + 34, y: b.midY - 40), CGPoint(x: b.maxX - 30, y: b.midY + 20),
+                       CGPoint(x: b.midX - 60, y: b.minY + 150), CGPoint(x: b.midX + 90, y: b.maxY - 190)]
+        hint = String(localized: "Hold still…")
+    }
+    #endif
+
     // MARK: ARSessionDelegate
 
     func session(_ session: ARSession, didUpdate frame: ARFrame) {
@@ -405,8 +428,9 @@ final class CaptureSession: NSObject, ARSessionDelegate {
     }
 
     private func grabHighResolution() async -> GrabbedFrame? {
-        await withCheckedContinuation { cont in
-            arView.session.captureHighResolutionFrame { [weak self] frame, _ in
+        let session = arView.session
+        return await withCheckedContinuation { cont in
+            session.captureHighResolutionFrame { [weak self] frame, _ in
                 guard let self, let frame else { cont.resume(returning: nil); return }
                 DispatchQueue.global(qos: .userInitiated).async {
                     cont.resume(returning: self.convert(frame, exposure: 1))

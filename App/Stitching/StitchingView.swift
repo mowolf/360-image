@@ -67,6 +67,7 @@ struct StitchingView: View {
                 job.cancel()
                 dismiss()
             }
+            .accessibilityIdentifier("cancelStitch")
             .padding(.bottom, 30)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

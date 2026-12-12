@@ -22,6 +22,7 @@ struct GalleryView: View {
                                     GalleryCell(item: item)
                                 }
                                 .buttonStyle(.plain)
+                                .accessibilityIdentifier("panorama")
                                 .contextMenu {
                                     Button("Delete", systemImage: "trash", role: .destructive) { library.delete(item) }
                                 }
@@ -39,9 +40,11 @@ struct GalleryView: View {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { showSettings = true } label: { Image(systemName: "gearshape") }
                         .accessibilityLabel("Settings")
+                        .accessibilityIdentifier("settings")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }
+                        .accessibilityIdentifier("done")
                 }
             }
             .onAppear { library.reload() }

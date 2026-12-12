@@ -126,10 +126,8 @@ public struct PairwiseAligner: Sendable {
         }
     }
 
-    /// Renders `img` (camera with intrinsics K) into the local view; `M` maps local rays to camera rays.
     /// Renders `img` into the local view; `W` maps local rays to world directions.
     func render(_ img: FloatImage, projector P: Projector, W: Mat3, view: LocalView) -> (FloatImage, [Bool]) {
-        let K = P.K
         let s = view.size
         var out = FloatImage(width: s, height: s, channels: 1)
         var mask = [Bool](repeating: false, count: s * s)

@@ -50,6 +50,7 @@ struct SettingsView: View {
                                         in: RoundedRectangle(cornerRadius: 14))
                         }
                         .buttonStyle(.plain)
+                        .accessibilityIdentifier("unlock")
                         .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
                     }
                     Button("Restore purchases") { Task { await store.restore() } }
@@ -104,7 +105,8 @@ struct SettingsView: View {
             }
             .sheet(isPresented: $showUnlock) {
                 PaywallCard(inSheet: true)
-                    .padding(.top, 8)
+                    .padding(.top, 28)
+                    .frame(maxHeight: .infinity, alignment: .top)
                     .overlay(alignment: .topTrailing) {
                         Button { showUnlock = false } label: {
                             Image(systemName: "xmark")
@@ -125,7 +127,7 @@ struct SettingsView: View {
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } }
+                ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() }.accessibilityIdentifier("done") }
             }
         }
     }

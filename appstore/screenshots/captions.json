@@ -1,0 +1,16 @@
+{
+  "en-US": {
+    "01-capture": ["Follow the dot", "Every photo is taken automatically"],
+    "02-viewer": ["Look around in 360°", "Stitched seamlessly on your iPhone"],
+    "03-stitching": ["No cloud, no account", "Your panorama is created on-device"],
+    "04-viewer": ["Indoors and outdoors", "HDR keeps windows and lamps detailed"],
+    "05-gallery": ["All your spheres", "Share to Google Photos, Facebook & more"]
+  },
+  "de-DE": {
+    "01-capture": ["Folge dem Punkt", "Jedes Foto wird automatisch aufgenommen"],
+    "02-viewer": ["Rundum in 360°", "Nahtlos zusammengesetzt auf deinem iPhone"],
+    "03-stitching": ["Keine Cloud, kein Konto", "Dein Panorama entsteht auf dem Gerät"],
+    "04-viewer": ["Drinnen wie draußen", "HDR erhält Details in Fenstern und Lampen"],
+    "05-gallery": ["Alle deine Sphären", "Teilen mit Google Fotos, Facebook & mehr"]
+  }
+}

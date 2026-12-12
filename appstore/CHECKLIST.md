@@ -33,13 +33,14 @@ TestFlight (sandbox). What is left happens in App Store Connect, roughly in this
 ## 5. In-app purchase (Monetization → In-App Purchases)
 - [ ] `com.moritzwolf.pano360.unlimited`, Non-Consumable, 4,99 € price point,
       EN + DE localization (`in-app-purchase.md`)
-- [ ] Review screenshot: the unlock card (Settings → "Unlock unlimited panoramas" shows it
-      without using up the free panoramas)
+- [ ] Review screenshot: the unlock card, `screenshots/raw/en-US/91-unlock.png`
+      (Settings → "Unlock unlimited panoramas" shows it without using up the free panoramas)
 - [ ] Status must be **Ready to Submit**. Optional: Family Sharing on
 
 ## 6. Version 1.0.0 (iOS App → 1.0 Prepare for Submission)
-- [ ] **Screenshots:** 6.9" iPhone (1320 × 2868 or 1290 × 2796), 3–10 per language
-      (`screenshots.md`). Smaller iPhone sizes are generated automatically
+- [ ] **Screenshots:** upload `screenshots/en-US/*.png` and `screenshots/de-DE/*.png`
+      (6.9" iPhone, 1320 × 2868, in file order; see `screenshots.md`). Smaller iPhone sizes
+      are generated automatically
 - [ ] Promotional text, description, keywords (EN + DE): `metadata/*/`
 - [ ] Support URL (required), Marketing URL (optional)
 - [ ] Copyright: `2026 Moritz Wolf`

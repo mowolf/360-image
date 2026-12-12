@@ -15,7 +15,8 @@ App Store Connect → your app → *App Information* / *1.0 Prepare for Submissi
 | `privacy-policy.md` | Host it publicly (e.g. GitHub Pages) → App Information → Privacy Policy URL |
 | `app-privacy.md` | App Privacy questionnaire answers ("Data Not Collected") |
 | `review-notes.md` | Version → App Review Information → Notes |
-| `screenshots.md` | What to capture for the required screenshots |
+| `screenshots.md` | The App Store screenshots and how they are made |
+| `screenshots/` | Ready-to-upload screenshots (6.9", EN + DE), plus the raw ones and the unlock screen |
 | `in-app-purchase.md` | Setting up the "Pano 360 Unlimited" in-app purchase |
 | `CHECKLIST.md` | **Start here:** everything still to do in App Store Connect, in order |
 

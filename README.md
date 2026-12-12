@@ -27,7 +27,8 @@ classic Street View / Photo Sphere capture flow:
 | `project.yml` | XcodeGen project spec. The `.xcodeproj` is generated and not committed |
 | `.github/workflows/ci.yml` | Engine tests (Linux) and an unsigned iOS build on the `xcode-27` runner |
 | `.github/workflows/testflight.yml` | Archive, cloud-sign and upload to TestFlight |
-| `appstore/` | App Store listing texts (EN/DE), privacy policy, review notes, screenshot plan |
+| `appstore/` | App Store listing texts (EN/DE), privacy policy, review notes, screenshots |
+| `UITests/`, `scripts/screenshots/` | UI test and tooling that generate the App Store screenshots |
 
 ## Stitching: what algorithm, and why
 
@@ -86,8 +87,8 @@ change that matters on a phone: **the sensors already give each photo's orientat
    overall alignment residual. A test feeding pure-noise depth confirms it never does
    worse than rotation-only.
 
-   The capture UI also warns when the phone drifts more than 8 cm and blocks capture
-   beyond 25 cm.
+   The capture UI also warns when the phone drifts more than 10 cm and shows which way
+   to move back. It never blocks a photo, because the stitcher copes with moderate movement.
 5b. **Second alignment pass.** All pairs are matched again from the refined poses, where
    overlaps start nearly aligned, and the final bundle adjustment uses both match sets.
 6. **Graph-cut seams** (Kwatra et al. 2003, Agarwala et al. 2004). Each panorama pixel
@@ -161,12 +162,26 @@ scripts/replay-capture.sh pano-capture-XYZ.zip --width 4096   # [--no-depth] [--
 
 ```sh
 brew install xcodegen
-scripts/fetch-models.sh   # optional: Depth Anything V2 Core ML model (~50 MB)
+scripts/fetch-models.sh   # Depth Anything V2 Core ML model (~50 MB), required for the build
 DEVELOPMENT_TEAM=ABCDE12345 BUILD_NUMBER=1 xcodegen generate
 open Pano360.xcodeproj
 ```
 
 Run it on a real iPhone; ARKit capture does not work in the Simulator.
+
+## App Store screenshots
+
+```sh
+scripts/screenshots/make-screenshots.sh   # en-US and de-DE; or pass languages, e.g. fr-FR
+```
+
+The script runs the `Pano360UITests` UI test on an iPhone 17 Pro Max Simulator (6.9", 1320 × 2868)
+and writes `appstore/screenshots/raw/<lang>/` (plain) and `appstore/screenshots/<lang>/` (with captions
+from `captions.json`). Because the Simulator has no camera, a Release build with the `SCREENSHOTS`
+flag gets sample data (`App/Support/ScreenshotMode.swift`): CC0 panoramas from
+[Poly Haven](https://polyhaven.com) for the gallery, a synthetic 32-photo capture rendered from one
+of them that the app really stitches at launch, and a rendered room behind the capture screen.
+`scripts/screenshots/` also holds the small Swift tool that renders these and adds the captions.
 
 ## TestFlight via GitHub Actions
 

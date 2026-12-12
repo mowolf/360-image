@@ -73,10 +73,26 @@ targets:
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
 
+  # App Store screenshots in the Simulator (scripts/screenshots/make-screenshots.sh).
+  Pano360UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: Pano360
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.moritzwolf.pano360.uitests
+        GENERATE_INFOPLIST_FILE: YES
+
 schemes:
   Pano360:
     build:
       targets:
         Pano360: all
+    test:
+      targets:
+        - Pano360UITests
     archive:
       config: Release
