@@ -1,16 +1,16 @@
 {
   "en-US": {
     "01-capture": ["Follow the dot", "Every photo is taken automatically"],
-    "02-viewer": ["Look around in 360°", "Stitched seamlessly on your iPhone"],
-    "03-stitching": ["No cloud, no account", "Your panorama is created on-device"],
-    "04-viewer": ["Indoors and outdoors", "HDR keeps windows and lamps detailed"],
-    "05-gallery": ["All your spheres", "Share to Google Photos, Facebook & more"]
+    "02-viewer": ["Look around in 360°", "Drag or move your iPhone to explore"],
+    "03-stitching": ["No cloud, no account", "Made right on your iPhone"],
+    "04-viewer": ["Indoors and outdoors", "HDR handles bright skies and dark corners"],
+    "05-gallery": ["All your panoramas", "Saved on your iPhone, ready to share"]
   },
   "de-DE": {
     "01-capture": ["Folge dem Punkt", "Jedes Foto wird automatisch aufgenommen"],
-    "02-viewer": ["Rundum in 360°", "Nahtlos zusammengesetzt auf deinem iPhone"],
-    "03-stitching": ["Keine Cloud, kein Konto", "Dein Panorama entsteht auf dem Gerät"],
-    "04-viewer": ["Drinnen wie draußen", "HDR erhält Details in Fenstern und Lampen"],
-    "05-gallery": ["Alle deine Sphären", "Teilen mit Google Fotos, Facebook & mehr"]
+    "02-viewer": ["Rundum in 360°", "Wischen oder iPhone bewegen zum Umsehen"],
+    "03-stitching": ["Keine Cloud, kein Konto", "Direkt auf deinem iPhone erstellt"],
+    "04-viewer": ["Drinnen wie draußen", "HDR erfasst helle Himmel und dunkle Ecken"],
+    "05-gallery": ["Alle deine Panoramen", "Auf deinem iPhone, bereit zum Teilen"]
   }
 }

@@ -14,7 +14,7 @@ The set:
 2. **Viewer**: a panorama the app stitched itself. "Look around in 360°"
 3. **Stitching**: the progress screen. "No cloud, no account"
 4. **Viewer**: an indoor/sunset scene. "Indoors and outdoors"
-5. **Gallery**: several panoramas. "All your spheres"
+5. **Gallery**: several panoramas. "All your panoramas"
 
 ## Regenerating
 
@@ -26,7 +26,7 @@ scripts/screenshots/make-screenshots.sh fr-FR      # another language (add its c
 This runs the app in the iOS Simulator with sample data (see the main README). The sample scenes
 are CC0 panoramas from [Poly Haven](https://polyhaven.com), so they may be used freely. Panorama 2
 is the app's own stitch of a synthetic capture made from one of them. All captions match features
-described in the listing (on-device stitching, HDR, sharing). For other languages, add the captions
+described in the listing (on-device stitching, HDR, motion viewer, sharing) and name no other brands. For other languages, add the captions
 to `captions.json`; the app UI in the screenshots is localized automatically.
 
 You can replace any of them with screenshots from a real iPhone (side button + volume up);
