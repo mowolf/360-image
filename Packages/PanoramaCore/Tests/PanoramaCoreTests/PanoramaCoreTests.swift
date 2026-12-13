@@ -230,3 +230,19 @@ final class VignettingTests: XCTestCase {
         XCTAssertGreaterThan(on, off + 1)
     }
 }
+
+final class SkyBlendingTests: XCTestCase {
+    func testWeakSkyContourFadesWithoutSofteningNeutralTextureOrStrongEdges() {
+        let sky: [Float] = [0.6, 0.8, 0.95]
+        var pixels = sky + sky + sky + [0.3, 0.3, 0.3]
+        let detail: [Float] = [-0.008, 0.009, 0, 0.008, 0.008, 0.008,
+                               -0.15, 0.1, 0, -0.008, 0.009, 0]
+        let original = pixels
+        pixels.withUnsafeMutableBufferPointer { up in
+            detail.withUnsafeBufferPointer { MultiBandBlender.addPanoramaBand(up, $0) }
+        }
+        for i in pixels.indices {
+            XCTAssertEqual(pixels[i], original[i] + (i < 3 ? 0 : detail[i]), accuracy: 1e-6)
+        }
+    }
+}

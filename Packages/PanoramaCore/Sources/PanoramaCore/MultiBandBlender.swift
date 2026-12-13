@@ -252,6 +252,27 @@ public final class MultiBandBlender {
 
     // MARK: Pass 3 — normalize + collapse
 
+    // A weak colour contour in smooth sky can survive in multiple bands when
+    // adjacent exposures clip different channels. Attenuate only low-contrast,
+    // chromatic detail. Neutral texture, strong edges and the base gradient stay.
+    static func addPanoramaBand(_ up: UnsafeMutableBufferPointer<Float>, _ band: UnsafeBufferPointer<Float>) {
+        for i in stride(from: 0, to: up.count, by: 3) {
+            let r = band[i], g = band[i + 1], b = band[i + 2]
+            var weight: Float = 1
+            if up[i + 2] > 0.65 && up[i + 2] > up[i + 1] && up[i + 1] > up[i] {
+                let sky = min(1, (up[i + 2] - 0.65) * 5, (up[i + 2] - up[i + 1]) * 20,
+                              (up[i + 1] - up[i]) * 20)
+                let peak = max(abs(r), abs(g), abs(b))
+                let chroma = max(r, g, b) - min(r, g, b)
+                let weak = max(0, min(1, (0.03 - peak) * 50))
+                weight -= sky * weak * min(1, chroma / max(peak, 0.001))
+            }
+            up[i] += weight * r
+            up[i + 1] += weight * g
+            up[i + 2] += weight * b
+        }
+    }
+
     /// Returns the panorama and the fraction of the sphere covered by photos.
     public func finish() -> (FloatImage, Double) {
         for l in 0...levels {
@@ -267,7 +288,7 @@ public final class MultiBandBlender {
             }
         }
         wacc = []
-        var out = Pyramid.collapse(acc, wrapX: true)
+        var out = Pyramid.collapse(acc, wrapX: true, addBand: Self.addPanoramaBand)
         acc = []
         var valid = [Bool](repeating: false, count: width * height)
         var coveredArea = 0.0, totalArea = 0.0

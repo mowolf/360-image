@@ -122,20 +122,24 @@ public enum ShotMerger {
         //    measured exposure, so all frames estimate the same scene radiance; they are
         //    averaged with weights that avoid clipped and noisy values. Ghosts (anything that
         //    moved) are rejected against the reference, blurred frames are down-weighted.
-        let lins = aligned.map { linearize($0) }
+        let lins = aligned.indices.map { $0 == r ? refLin : linearize(aligned[$0]) }
         let ratios = exposures.map { Float($0 / ref.exposure) }
-        let blurFactors: [Float] = (0..<frames.count).map { k in
+        let frameWeights: [Float] = (0..<frames.count).map { k in
+            // A requested dark video bracket can come back as bright as EV0.
+            // Avoid adding a delayed, lower-resolution duplicate to the stills.
+            if frames[k].exposure <= ref.exposure * 0.5 && ratios[k] > 0.8 { return 0 }
+            // Keep the geometry anchor even on textureless patches where sharpness is undefined.
+            if k == r || medianSharp <= 1e-12 { return 1 }
             let r0 = sharp[k] / medianSharp
             return Float(r0 < 0.35 ? pow(r0 / 0.35, 2) : 1)
         }
-        let darkest = ratios.indices.min { ratios[$0] < ratios[$1] } ?? r
+        let darkest = ratios.indices.filter { frameWeights[$0] > 0 }.min { ratios[$0] < ratios[$1] } ?? r
+        let refRGB = refLin.data
         var radiance = FloatImage(width: W, height: H, channels: 3)
         radiance.data.withUnsafeMutableBufferPointer { out in
             DispatchQueue.concurrentPerform(iterations: H) { y in
                 for x in 0..<W {
                     let i = y * W + x
-                    let refMax = max(aligned[r].data[i * 3], aligned[r].data[i * 3 + 1], aligned[r].data[i * 3 + 2])
-                    let refClipped = refMax > 0.96
                     var acc: (Float, Float, Float) = (0, 0, 0)
                     var wsum: Float = 0
                     for k in 0..<frames.count where valid[k][i] {
@@ -144,21 +148,34 @@ public enum ShotMerger {
                         // Hat weight: trust mid-tones, fade out towards clipping and black.
                         var w: Float = vmax > 0.96 ? 0 : (vmax > 0.85 ? (0.96 - vmax) / 0.11 : 1)
                         if vmax < 0.04 { w *= max(0.05, vmax / 0.04) }
-                        w *= sqrtf(ratios[k]) * blurFactors[k] // longer exposures are less noisy
+                        w *= sqrtf(ratios[k]) * frameWeights[k] // longer exposures are less noisy
                         if w <= 0 { continue }
                         let inv = 1 / ratios[k]
                         let l0 = lins[k].data[i * 3] * inv, l1 = lins[k].data[i * 3 + 1] * inv, l2 = lins[k].data[i * 3 + 2] * inv
-                        if k != r && !refClipped && refMax > 0.04 {
-                            let ly = 0.2126 * l0 + 0.7152 * l1 + 0.0722 * l2
-                            let ry = 0.2126 * lins[r].data[i * 3] + 0.7152 * lins[r].data[i * 3 + 1] + 0.0722 * lins[r].data[i * 3 + 2]
-                            if abs(logf(max(ly, 1e-4)) - logf(max(ry, 1e-4))) > 0.35 { w *= 0.02 }
+                        if k != r {
+                            // Compare colours too: moving objects can have the same luminance.
+                            // A clipped channel supplies only a lower bound on radiance.
+                            let j = i * 3
+                            let dr = residual(refRGB[j], l0)
+                            let dg = residual(refRGB[j + 1], l1)
+                            let db = residual(refRGB[j + 2], l2)
+                            let error = max(dr, dg, db)
+                            // Allow more noise in short exposures. Fade to zero to avoid
+                            // leaving a faint copy even for large disagreements.
+                            let noise: Float = 0.008 * sqrtf(inv)
+                            let scale = max(refRGB[j], refRGB[j + 1], refRGB[j + 2])
+                            let rejection = (error - noise - 0.08 * scale) / (noise + 0.18 * scale)
+                            w *= max(0, min(1, 1 - rejection))
                         }
                         acc.0 += w * l0; acc.1 += w * l1; acc.2 += w * l2
                         wsum += w
                     }
                     if wsum < 1e-6 {
                         // Clipped in every frame (e.g. the sun): use the darkest frame as is.
-                        let k = valid[darkest][i] ? darkest : r
+                        // Never reintroduce a moving foreground rejected above.
+                        let d = aligned[darkest].data
+                        let clipped = max(d[i * 3], d[i * 3 + 1], d[i * 3 + 2]) >= 0.96
+                        let k = valid[darkest][i] && clipped ? darkest : r
                         let inv = 1 / ratios[k]
                         out[i * 3] = lins[k].data[i * 3] * inv
                         out[i * 3 + 1] = lins[k].data[i * 3 + 1] * inv
@@ -176,6 +193,11 @@ public enum ShotMerger {
     }
 
     // MARK: - Helpers
+
+    @inline(__always) private static func residual(_ reference: Float, _ sample: Float) -> Float {
+        // 0.96 sRGB is about 0.91 in linear light.
+        reference >= 0.91 ? max(0, reference - sample) : abs(reference - sample)
+    }
 
     @inline(__always) public static func linearToSRGB(_ v: Float) -> Float {
         let x = max(0, min(1, v))
@@ -283,7 +305,7 @@ public enum ShotMerger {
         for l in stride(from: levels, through: 0, by: -1) {
             let r = l == levels ? 6 : 2
             let center = l == levels ? (0, 0) : (best.0 * 2, best.1 * 2)
-            var bestScore = -Double.infinity
+            var bestScore = ncc(pa[l], pb[l], center)
             var bestShift = center
             var scores: [String: Double] = [:]
             for dy in -r...r {
@@ -328,7 +350,9 @@ public enum ShotMerger {
         }
         if n < 20 { return -1 }
         let cov = sab - sa * sb / n, va = saa - sa * sa / n, vb = sbb - sb * sb / n
-        if va <= 1e-12 || vb <= 1e-12 { return -1 }
+        // Summation roundoff on flat sky can masquerade as correlation.
+        // Require at least 0.0001 RMS contrast regardless of overlap size.
+        if va <= n * 1e-8 || vb <= n * 1e-8 { return -1 }
         return cov / (va * vb).squareRoot()
     }
 }

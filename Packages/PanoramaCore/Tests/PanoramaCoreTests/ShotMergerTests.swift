@@ -226,3 +226,40 @@ extension ShotMergerTests {
     }
 }
 
+
+extension ShotMergerTests {
+    func testFlatBurstHasNoSpuriousShiftOrFailedBracketTint() {
+        let K = Intrinsics(fx: 150, fy: 150, cx: 79.5, cy: 59.5, width: 160, height: 120)
+        var img = FloatImage(width: 160, height: 120, channels: 3)
+        for i in img.data.indices { img.data[i] = 0.5 }
+        let ref = BurstFrame(image: img, intrinsics: K, rotation: .identity, exposure: 1)
+        var dark = ref
+        dark.exposure = 0.25
+        for i in stride(from: 0, to: img.data.count, by: 3) { dark.image.data[i] = 0.52 }
+        let (out, report) = ShotMerger.mergeRadiance([ref, dark])
+        XCTAssertEqual(report.shifts[1].0, 0)
+        XCTAssertEqual(report.shifts[1].1, 0)
+        XCTAssertEqual(report.exposures[1], 1, accuracy: 0.001)
+        XCTAssertEqual(out.data[3 * 8000], ShotMerger.srgbToLinear(0.5), accuracy: 1e-5)
+    }
+
+    func testMotionWithMatchingLuminanceAndClippedReference() {
+        let K = Intrinsics(fx: 150, fy: 150, cx: 79.5, cy: 59.5, width: 160, height: 120)
+        let img = SyntheticScene(seed: 4).render(intrinsics: K, rotation: .identity)
+        var ref = BurstFrame(image: img, intrinsics: K, rotation: .identity, exposure: 1)
+        var other = ref
+        for y in 40..<80 {
+            for x in 50..<110 {
+                let j = (y * 160 + x) * 3
+                let color: [Float] = x < 80 ? [0.4, 0.2, 0.1] : [1, 1, 1]
+                for c in 0..<3 {
+                    ref.image.data[j + c] = ShotMerger.linearToSRGB(color[c])
+                    other.image.data[j + c] = ShotMerger.linearToSRGB([0.1, 0.289, 0.1][c])
+                }
+            }
+        }
+        let (out, _) = ShotMerger.mergeRadiance([ref, other])
+        XCTAssertEqual(out.data[(60 * 160 + 65) * 3], 0.4, accuracy: 0.001)
+        XCTAssertEqual(out.data[(60 * 160 + 95) * 3], 1, accuracy: 0.001)
+    }
+}

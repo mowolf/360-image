@@ -142,12 +142,19 @@ public enum Pyramid {
 
     /// Reconstruct an image from a Laplacian pyramid.
     public static func collapse(_ lap: [FloatImage], wrapX: Bool = false) -> FloatImage {
+        collapse(lap, wrapX: wrapX) { up, band in
+            for i in 0..<up.count { up[i] += band[i] }
+        }
+    }
+
+    static func collapse(_ lap: [FloatImage], wrapX: Bool,
+                         addBand: (UnsafeMutableBufferPointer<Float>, UnsafeBufferPointer<Float>) -> Void) -> FloatImage {
         var img = lap.last!
         for l in stride(from: lap.count - 2, through: 0, by: -1) {
             var up = expand(img, width: lap[l].width, height: lap[l].height, wrapX: wrapX)
             up.data.withUnsafeMutableBufferPointer { u in
                 lap[l].data.withUnsafeBufferPointer { b in
-                    for i in 0..<u.count { u[i] += b[i] }
+                    addBand(u, b)
                 }
             }
             img = up
